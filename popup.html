@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <style>
+    body { font:14px system-ui, sans-serif; margin:12px; width:380px; }
+    textarea { width:100%; height:100px; }
+    .row { display:flex; gap:8px; margin-top:8px; align-items:center; }
+    .cards { display:grid; gap:8px; }
+    .card { border:1px solid #ddd; border-radius:10px; padding:8px; cursor:pointer; }
+    .card.selected { outline:2px solid #5b9cff; }
+    .tone { font-weight:600; margin-bottom:6px; display:flex; justify-content:space-between; }
+    .muted { color:#666; font-size:12px; }
+    ins { background:#e6ffed; text-decoration:none; border-radius:4px; padding:0 2px; }
+    del { background:#ffeef0; text-decoration:line-through; border-radius:4px; padding:0 2px; }
+    .chip {
+  border: 1px solid #ccc;
+  border-radius: 999px;
+  padding: 6px 10px;
+  cursor: pointer;
+  user-select: none;
+  font-size: 12px;
+}
+.chip.selected {
+  border-color: #333;
+  background: #f2f2f2;
+}
+.chip.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+  </style>
+</head>
+<body>
+  <h3>ReWriteX</h3>
+  <div class="row">
+  <label for="target" style="min-width:120px; font-weight:600;">Target Audience:</label>
+  <select id="target" style="flex:1; padding:6px;">
+    <option value="higher">Higher Officers</option>
+    <option value="peers">Peers</option>
+    <option value="subordinates">Subordinates</option>
+    <option value="friends">Friends</option>
+  </select>
+</div>
+
+<div style="margin-top:10px;">
+  <div style="font-weight:600; margin-bottom:6px;">Context (optional):</div>
+  <div id="chips" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
+  <div id="chipHint" style="font-size:12px; color:#666; margin-top:6px;">
+    Select up to 3
+  </div>
+</div>
+
+
+  <div class="row">
+    <textarea id="input" placeholder="Paste or grab text…"></textarea>
+  </div>
+  <div class="row">
+    <button id="grab">Grab selection</button>
+    <button id="rewrite">Rewrite</button>
+    <button id="replace">Replace in page</button>
+  </div>
+
+  
+  <div class="muted" id="badge">Developed at SDTD</div>
+
+  <!-- Diff toggle -->
+  <label class="muted" style="display:flex;gap:6px;align-items:center;margin:6px 0;">
+    <input type="checkbox" id="diff"> Show differences
+  </label>
+
+  <div id="status" class="muted"></div>
+  <div id="cards" class="cards"></div>
+  <script src="popup.js" type="module"></script>
+</body>
+</html>
